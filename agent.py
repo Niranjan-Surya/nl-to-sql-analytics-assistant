@@ -22,6 +22,8 @@ def inspect_schema():
 
 def run_sql(sql):
     with closing(connect()) as conn:
+        deadline = time.time() + 30
+        conn.set_progress_handler(lambda: time.time() > deadline, 100000)
         return pd.read_sql_query(validate(sql), conn)
 
 
