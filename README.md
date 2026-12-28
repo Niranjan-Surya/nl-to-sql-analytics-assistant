@@ -47,3 +47,13 @@ streamlit run app.py
 ```
 
 Run the benchmark with `python evaluate.py`.
+
+## Run with Docker
+Tested with Docker Desktop on a Mac. Ollama runs on the Mac, outside the container. First pull both models and run `python load_data.py`.
+
+```
+docker build -t olist-assistant .
+docker run --rm -p 8501:8501 -v "$PWD/data:/app/data:ro" olist-assistant
+```
+
+Then open http://localhost:8501
