@@ -8,6 +8,7 @@ import pandas as pd
 from llm import generate
 from pipeline import build_prompt, connect, extract_sql
 from safety import validate
+from retriever import retrieve_context
 
 
 def inspect_schema():
@@ -35,9 +36,9 @@ def column_hint(error):
     return f"Column {column} exists only in: {', '.join(tables)}."
 
 
-def run_agent(question, max_attempts=3, generate_sql=generate):
+def run_agent(question, max_attempts=3, generate_sql=generate, use_retrieval=False):
     start = time.perf_counter()
-    system = build_prompt()
+    system = build_prompt() + (retrieve_context(question) if use_retrieval else "")
     message = question
     for attempt in range(1, max_attempts + 1):
         sql = extract_sql(generate_sql(system, message))
@@ -59,7 +60,7 @@ def run_agent(question, max_attempts=3, generate_sql=generate):
 
 
 if __name__ == "__main__":
-    out = run_agent(" ".join(sys.argv[1:]))
+    out = run_agent(" ".join(sys.argv[1:]), use_retrieval=True)
     print(f"\nAttempts: {out['attempts']}  Time: {out['seconds']:.1f}s")
     if out["error"]:
         print("Failed after all attempts.")
