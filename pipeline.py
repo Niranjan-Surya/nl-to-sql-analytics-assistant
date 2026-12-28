@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from llm import generate
+from safety import validate
 
 DB_PATH = Path(__file__).parent / "data" / "olist.db"
 
@@ -44,7 +45,7 @@ def ask(question):
     print(f"\nSQL ({seconds:.1f}s):\n{sql}\n")
     try:
         with closing(connect()) as conn:
-            print(pd.read_sql_query(sql, conn).head(20).to_string(index=False))
+            print(pd.read_sql_query(validate(sql), conn).head(20).to_string(index=False))
     except Exception as error:
         print("Query failed:", error)
 
