@@ -20,7 +20,7 @@ DB_PATH = BASE_DIR / "data" / "olist.db"
 LOG_PATH = BASE_DIR / "logs" / "queries.csv"
 
 st.set_page_config(
-    page_title="Olist | Analytics Intelligence",
+    page_title="AI-Powered E-commerce Analytics Platform",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -224,8 +224,8 @@ def load_query_history():
 # --------------------------------------------------
 
 with st.sidebar:
-    st.title("📊 OLIST")
-    st.caption("ANALYTICS INTELLIGENCE")
+    st.title("📊 AI E-COMMERCE")
+    st.caption("E-COMMERCE ANALYTICS PLATFORM")
 
     st.divider()
 
@@ -251,7 +251,7 @@ with st.sidebar:
 # 7. HEADER
 # --------------------------------------------------
 
-st.title("Olist Analytics Dashboard")
+st.title("AI-Powered E-commerce Analytics Platform")
 
 st.markdown(
     '<p class="subtitle">'

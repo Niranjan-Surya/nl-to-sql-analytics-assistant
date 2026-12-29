@@ -1,6 +1,6 @@
-# NL-to-SQL Analytics Assistant
+# AI-Powered E-commerce Analytics Platform
 
-An AI-powered analytics assistant that converts natural-language business questions into SQL queries and executes them against an e-commerce database.
+An AI-powered e-commerce analytics platform that converts natural-language business questions into SQL queries and delivers data-driven business insights.
 
 Built using a locally hosted Large Language Model (LLM), Retrieval-Augmented Generation (RAG), Python and Streamlit.
 
@@ -142,7 +142,7 @@ python evaluate.py
 Build the Docker image:
 
 ```bash
-docker build -t olist-assistant .
+docker build -t ecommerce-analytics-platform .
 ```
 
 Ensure Ollama is running on the host machine and both required models have been downloaded.
@@ -150,7 +150,7 @@ Ensure Ollama is running on the host machine and both required models have been 
 Run the container:
 
 ```bash
-docker run --rm -p 8501:8501 -v "$PWD/data:/app/data:ro" olist-assistant
+docker run --rm -p 8501:8501 -v "$PWD/data:/app/data:ro" ecommerce-analytics-platform
 ```
 
 Open [http://localhost:8501](http://localhost:8501).
